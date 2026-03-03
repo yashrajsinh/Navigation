@@ -22,7 +22,11 @@ function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator>
-        <Stack.Screen name="Movies" component={Movies} />
+        <Stack.Screen
+          name="Movies"
+          component={Movies}
+          options={{ title: 'Movies' }}
+        />
         <Stack.Screen name="Details" component={Details} />
       </Stack.Navigator>
     </NavigationContainer>

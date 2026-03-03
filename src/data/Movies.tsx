@@ -63,18 +63,18 @@ const movies: MovieModel[] = [
 ];
 
 const Movies = ({ navigation }: any) => {
-  //Flatlist listener
-  function handleClick(item: MovieModel) {
-    navigation.navigate('Details');
-  }
-
   return (
     <FlatList
       contentContainerStyle={{ padding: 16 }}
       data={movies}
-      keyExtractor={(item, index) => index.toString()}
       renderItem={({ item }) => (
-        <Pressable onPress={() => handleClick(item)}>
+        <Pressable
+          onPress={() =>
+            navigation.navigate('Details', {
+              movie: item,
+            })
+          }
+        >
           <View style={styles.card}>
             <Image
               source={{ uri: item.imgURL }}
