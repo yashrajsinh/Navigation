@@ -1,5 +1,13 @@
 import React from 'react';
-import { Text, View, StyleSheet, Image, FlatList } from 'react-native';
+import {
+  Text,
+  View,
+  StyleSheet,
+  Image,
+  FlatList,
+  Pressable,
+  Alert,
+} from 'react-native';
 import { MovieModel } from '../model/MoviesModel';
 
 //Array of MovieModel to store data
@@ -55,27 +63,34 @@ const movies: MovieModel[] = [
 ];
 
 const Movies = () => {
+  //Flatlist listener
+  function handleClick(item: MovieModel) {
+    Alert.alert(item.movieTitle + '\n' + item.movieDescription);
+  }
+
   return (
     <FlatList
       contentContainerStyle={{ padding: 16 }}
       data={movies}
       keyExtractor={(item, index) => index.toString()}
       renderItem={({ item }) => (
-        <View style={styles.card}>
-          <Image
-            source={{ uri: item.imgURL }}
-            style={styles.image}
-            resizeMode="cover"
-          />
+        <Pressable onPress={() => handleClick(item)}>
+          <View style={styles.card}>
+            <Image
+              source={{ uri: item.imgURL }}
+              style={styles.image}
+              resizeMode="cover"
+            />
 
-          <View style={styles.textContainer}>
-            <Text style={styles.title} numberOfLines={2}>
-              {item.movieTitle}
-            </Text>
+            <View style={styles.textContainer}>
+              <Text style={styles.title} numberOfLines={2}>
+                {item.movieTitle}
+              </Text>
 
-            <Text style={styles.description}>{item.movieDescription}</Text>
+              <Text style={styles.description}>{item.movieDescription}</Text>
+            </View>
           </View>
-        </View>
+        </Pressable>
       )}
     />
   );
