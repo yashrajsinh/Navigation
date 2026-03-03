@@ -8,16 +8,24 @@
 import React from 'react';
 
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+
+//Naviagation
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+//Screens
+import Details from './src/screens/Details';
 import Movies from './src/data/Movies';
+
+const Stack = createNativeStackNavigator();
 
 function App() {
   return (
-    <SafeAreaProvider>
-      <SafeAreaView>
-        {/* == Movie Componenet == */}
-        <Movies />
-      </SafeAreaView>
-    </SafeAreaProvider>
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen name="Movies" component={Movies} />
+        <Stack.Screen name="Details" component={Details} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 

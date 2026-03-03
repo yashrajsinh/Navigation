@@ -62,10 +62,10 @@ const movies: MovieModel[] = [
   },
 ];
 
-const Movies = () => {
+const Movies = ({ navigation }: any) => {
   //Flatlist listener
   function handleClick(item: MovieModel) {
-    Alert.alert(item.movieTitle + '\n' + item.movieDescription);
+    navigation.navigate('Details');
   }
 
   return (
